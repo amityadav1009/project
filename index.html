@@ -3,29 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentPulse — Smart Attendance System</title>
-    <script src="https://tailwindcss.com"></script>
+    <title>StudentPulse — Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600/20 text-indigo-400 text-2xl font-bold mb-4">
-            SP
-        </div>
-        <h1 class="text-3xl font-extrabold tracking-tight mb-2">StudentPulse</h1>
-        <p class="text-slate-400 text-sm mb-8">Real-Time Geofencing &amp; FaceID Attendance</p>
+<body>
+    <div class="card-narrow">
+        <div class="logo-badge">SP</div>
+        <h1>StudentPulse</h1>
+        <p class="subtitle">Real-Time Geofencing &amp; FaceID Attendance</p>
 
-        <div class="space-y-4">
-            <a href="teacher.html" class="block w-full py-4 px-5 bg-indigo-600 hover:bg-indigo-500 rounded-2xl font-semibold text-base transition shadow-lg shadow-indigo-600/20">
-                Teacher Portal
-                <span class="block text-xs font-normal text-indigo-200 mt-0.5">Declare class hours, lock GPS &amp; generate code/QR</span>
-            </a>
-
-            <a href="student.html" class="block w-full py-4 px-5 bg-emerald-600 hover:bg-emerald-500 rounded-2xl font-semibold text-base transition shadow-lg shadow-emerald-600/20">
-                Student Portal
-                <span class="block text-xs font-normal text-emerald-100 mt-0.5">1st-time FaceID setup &amp; mark attendance</span>
-            </a>
-        </div>
+        <a href="teacher.html" class="btn-link btn-indigo">
+            Teacher Portal
+            <span class="btn-sub">Declare hours, lock GPS &amp; generate code/QR</span>
+        </a>
+        <a href="student.html" class="btn-link btn-emerald">
+            Student Portal
+            <span class="btn-sub">1st-time FaceID setup &amp; mark attendance</span>
+        </a>
     </div>
 </body>
 </html>
-
