@@ -1,5 +1,5 @@
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL = "https://glmukflogpqwmjmlrwyc.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable__kBECPgBB3PZa_GLTGSDyw_3oSO1AVR";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const MODEL_URL = "https://github.io";
