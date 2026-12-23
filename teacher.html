@@ -4,76 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Portal — StudentPulse</title>
-    <script src="https://tailwindcss.com"></script>
-<script src="https://cloudflare.com"></script>
-<script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cloudflare.com"></script>
+    <script src="https://jsdelivr.net"></script>
     <script defer src="teacher.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-8">
-    <div class="max-w-5xl mx-auto">
-        <div class="flex justify-between items-center mb-6">
+<body>
+    <div class="container">
+        <div class="topbar">
             <div>
-                <h1 class="text-2xl font-bold text-indigo-400">StudentPulse — Teacher</h1>
-                <p class="text-xs text-slate-400">Configure session hours, geofence &amp; code</p>
+                <h1 style="font-size:20px;color:#818cf8;">StudentPulse — Teacher</h1>
+                <p style="font-size:12px;color:#94a3b8;">Configure session hours, geofence &amp; code</p>
             </div>
-            <a href="index.html" class="text-xs px-3 py-2 rounded-lg bg-slate-900 border border-slate-800">← Home</a>
+            <a href="index.html" class="back-btn">← Home</a>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                <h2 class="text-lg font-bold mb-4">1. Class Details</h2>
-                <form id="sessionForm" class="space-y-3 text-sm">
-                    <input type="text" id="teacherName" placeholder="Teacher Name" required class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700">
-                    <div class="grid grid-cols-2 gap-3">
-                        <input type="text" id="semester" placeholder="Semester (e.g. Sem 5)" required class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700">
-                        <input type="text" id="course" placeholder="Course (e.g. CS-301)" required class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+        <div class="grid-2">
+            <div class="card">
+                <h2>1. Class Details</h2>
+                <form id="sessionForm">
+                    <input type="text" id="teacherName" placeholder="Teacher Name" required>
+                    <div class="row-2">
+                        <input type="text" id="semester" placeholder="Semester (e.g. Sem 5)" required>
+                        <input type="text" id="course" placeholder="Course (e.g. CS-301)" required>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <input type="number" id="totalHours" placeholder="Total Course Hours" required class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700">
-                        <input type="number" step="0.5" id="sessionHours" placeholder="Today's Hours (e.g. 1)" required class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                    <div class="row-2">
+                        <input type="number" id="totalHours" placeholder="Total Course Hours" required>
+                        <input type="number" step="0.5" id="sessionHours" placeholder="Today's Hours (e.g. 1)" required>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="row-2">
                         <div>
-                            <label class="text-xs text-slate-400">Start Time</label>
-                            <input type="time" id="startTime" value="12:30" required class="w-full p-2.5 mt-1 rounded-xl bg-slate-800 border border-slate-700">
+                            <label>Start Time</label>
+                            <input type="time" id="startTime" value="12:30" required>
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400">End Time</label>
-                            <input type="time" id="endTime" value="13:30" required class="w-full p-2.5 mt-1 rounded-xl bg-slate-800 border border-slate-700">
+                            <label>End Time</label>
+                            <input type="time" id="endTime" value="13:30" required>
                         </div>
                     </div>
-                    <div>
-                        <label class="text-xs text-slate-400">Geofence Radius (Meters)</label>
-                        <input type="number" id="radius" value="50" required class="w-full p-2.5 mt-1 rounded-xl bg-slate-800 border border-slate-700">
-                    </div>
-                    <button type="submit" id="submitBtn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-semibold mt-2">
-                        Lock GPS &amp; Generate Code / QR
-                    </button>
+                    <label>Geofence Radius (Meters)</label>
+                    <input type="number" id="radius" value="50" required>
+                    <button type="submit" id="submitBtn" class="btn-indigo">Lock GPS &amp; Generate Code / QR</button>
                 </form>
             </div>
 
-            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-lg font-bold mb-4 text-emerald-400">2. Student Join Credentials</h2>
-                    <div id="codeDisplay" class="hidden text-center p-5 bg-slate-950 rounded-2xl border border-slate-800">
-                        <p class="text-xs text-slate-400 uppercase">6-Digit Session Code</p>
-                        <div id="sixDigit" class="text-4xl font-mono font-extrabold text-indigo-400 my-2 tracking-widest">------</div>
-                        <div id="qrcode" class="flex justify-center my-4 bg-white p-3 rounded-xl w-fit mx-auto"></div>
-                        <p id="sessionSummary" class="text-xs text-slate-300"></p>
-                        <p id="gpsCoords" class="text-xs text-slate-500 mt-1"></p>
-                    </div>
-                    <div id="placeholder" class="text-slate-500 text-sm py-12 text-center border border-dashed border-slate-800 rounded-2xl">
-                        Submit class details to generate code &amp; QR.
-                    </div>
+            <div class="card">
+                <h2 style="color:#34d399;">2. Student Join Credentials</h2>
+                <div id="codeDisplay" class="code-box hidden">
+                    <p style="font-size:11px;color:#94a3b8;text-transform:uppercase;">6-Digit Session Code</p>
+                    <div id="sixDigit" class="big-code">------</div>
+                    <div id="qrcode"></div>
+                    <p id="sessionSummary" style="font-size:12px;color:#e2e8f0;"></p>
+                    <p id="gpsCoords" style="font-size:11px;color:#64748b;margin-top:4px;"></p>
+                </div>
+                <div id="placeholder" style="color:#64748b;font-size:13px;padding:30px;text-align:center;border:1px dashed #334155;border-radius:14px;">
+                    Submit class details to generate code &amp; QR.
                 </div>
 
-                <div class="mt-6">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-semibold text-sm">Verified Students (<span id="countBadge">0</span>)</h3>
-                        <button onclick="exportCSV()" class="text-xs px-2.5 py-1 rounded bg-emerald-600/20 text-emerald-400">Download CSV</button>
+                <div style="margin-top:20px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong style="font-size:13px;">Verified Students (<span id="countBadge">0</span>)</strong>
+                        <button type="button" onclick="exportCSV()" style="width:auto;padding:6px 10px;font-size:11px;background:#065f46;">Download CSV</button>
                     </div>
-                    <div id="logsList" class="bg-slate-950 rounded-xl p-3 max-h-52 overflow-y-auto text-xs space-y-2 border border-slate-800">
-                        <p class="text-slate-500 text-center py-4">Waiting for students...</p>
+                    <div id="logsList" style="margin-top:8px;">
+                        <p style="color:#64748b;font-size:12px;text-align:center;padding:12px;">Waiting for students...</p>
                     </div>
                 </div>
             </div>
